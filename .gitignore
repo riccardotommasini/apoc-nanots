@@ -1,0 +1,20 @@
+.DS_Store
+**/.DS_Store
+
+# macOS / editor noise
+*.swp
+*.swo
+*~
+
+# Root-level project outputs
+GWL/target/
+GWL/out/
+GWL/.idea/
+GWL/neo4j/data/
+GWL/neo4j/plugins/
+
+# Local NanoTS build outputs
+nanots/build/
+nanots/build-*/
+nanots/build-docker-*/
+nanots/.vscode/

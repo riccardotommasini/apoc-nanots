@@ -1,0 +1,4 @@
+[submodule "nanots"]
+	path = nanots
+	url = https://github.com/dicroce/nanots.git
+	branch = main
