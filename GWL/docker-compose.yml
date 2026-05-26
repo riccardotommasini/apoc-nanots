@@ -1,0 +1,21 @@
+services:
+  neo:
+    image: ${NEO4J_IMAGE:-neo4j:2026.04.0}
+    platform: ${NEO4J_PLATFORM:-linux/arm64/v8}
+    ports:
+      - 7474:7474
+      - 7687:7687
+    restart: always
+    environment:
+      NEO4J_AUTH: none
+    volumes:
+      - ./neo4j/data:/data
+      - ./neo4j/plugins:/plugins
+      - ./neo4j/examples:/neo4j-init:ro
+      - ./neo4j/bin/start-with-examples.sh:/start-with-examples.sh:ro
+    entrypoint:
+      - tini
+      - -g
+      - --
+      - /bin/bash
+      - /start-with-examples.sh
